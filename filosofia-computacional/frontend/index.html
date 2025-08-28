@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Filosofia Computacional</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏛 Sistema de Filosofia Computacional</h1>
+            <p>Processamento de textos filosóficos e debates simulados</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab('text-tab')">Análise de Texto</button>
+            <button class="tab-button" onclick="openTab('ontology-tab')">Ontologia</button>
+            <button class="tab-button" onclick="openTab('debate-tab')">Modo Debate</button>
+            <button class="tab-button" onclick="openTab('impartiality-tab')">Detector de Imparcialidade</button>
+        </div>
+
+        <div id="text-tab" class="tab-content active">
+            <h2>Análise de Texto Filosófico</h2>
+            
+            <div class="upload-area" id="drop-zone">
+                <p>📁 Arraste e solte arquivos de texto aqui ou</p>
+                <input type="file" id="file-input" accept=".txt" style="display: none;">
+                <button onclick="document.getElementById('file-input').click()">Selecionar Arquivo</button>
+            </div>
+            
+            <textarea id="text-input" placeholder="Ou cole seu texto filosófico aqui..." rows="6"></textarea>
+            <button onclick="analyzeText()">Analisar Texto</button>
+            
+            <div id="text-results" class="hidden">
+                <h3>Resultados da Análise</h3>
+                <div id="results-content"></div>
+            </div>
+        </div>
+
+        <div id="ontology-tab" class="tab-content">
+            <h2>Ontologia de Conceitos Filosóficos</h2>
+            <button onclick="generateOntology()">Gerar Ontologia</button>
+            <div id="ontology-graph"></div>
+        </div>
+
+        <div id="debate-tab" class="tab-content">
+            <h2>Simulação de Debate Filosófico</h2>
+            
+            <div class="debate-setup">
+                <div>
+                    <label>Tópico do Debate:</label>
+                    <input type="text" id="debate-topic" placeholder="Ex: A natureza da liberdade humana">
+                </div>
+                
+                <div>
+                    <label>Escolas Filosóficas:</label>
+                    <div class="schools-checkbox">
+                        <label><input type="checkbox" name="school" value="estoicismo" checked> Estoicismo</label>
+                        <label><input type="checkbox" name="school" value="existencialismo" checked> Existencialismo</label>
+                        <label><input type="checkbox" name="school" value="idealismo"> Idealismo</label>
+                        <label><input type="checkbox" name="school" value="materialismo"> Materialismo</label>
+                    </div>
+                </div>
+                
+                <button onclick="simulateDebate()">Iniciar Debate</button>
+            </div>
+            
+            <div id="debate-results" class="hidden">
+                <h3>Resultado do Debate</h3>
+                <div id="debate-content"></div>
+            </div>
+        </div>
+
+        <div id="impartiality-tab" class="tab-content">
+            <h2>Detector de Imparcialidade</h2>
+            
+            <div class="upload-area">
+                <p>📁 Selecione um arquivo de texto para análise de imparcialidade</p>
+                <input type="file" id="impartiality-file" accept=".txt" style="display: none;">
+                <button onclick="document.getElementById('impartiality-file').click()">Selecionar Arquivo</button>
+            </div>
+            
+            <textarea id="impartiality-text" placeholder="Ou cole o texto para análise..." rows="6"></textarea>
+            <button onclick="analyzeImpartiality()">Analisar Imparcialidade</button>
+            
+            <div id="impartiality-results" class="hidden">
+                <h3>Resultado da Análise de Imparcialidade</h3>
+                <div id="impartiality-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
